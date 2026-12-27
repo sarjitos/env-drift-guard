@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Env Drift Guard — a Chainguard Check</title>
+<style>body{font-family:system-ui,sans-serif;max-width:44rem;margin:3rem auto;padding:0 1rem;line-height:1.6}
+code{background:#eee;padding:.1rem .35rem;border-radius:.3rem}pre{background:#111;color:#eee;padding:1rem;border-radius:.5rem;overflow:auto}
+.fail{color:#b00020}.pass{color:#0a7d2c}</style></head>
+<body>
+<h1>♞ Env Drift Guard</h1>
+<p>A <strong>Chainguard Check</strong> that fails a pull request when code reads an
+environment variable that nobody documented — the classic coding-agent mistake:
+a new <code>process.env.FEATURE_FLAG</code> appears, nothing lands in
+<code>.env.example</code>, and the deploy breaks.</p>
+<h2>The save</h2>
+<pre><span class="fail">::error file=app.py,line=4,title=Env drift::STRIPE_WEBHOOK_SECRET is read
+here but is not documented in any example env file. Add it to .env.example
+with a placeholder value…</span>
+
+<span class="pass">Env Drift Guard passed: 3 var(s) read, 3 documented, 0 warning(s).</span></pre>
+<h2>Use it</h2>
+<pre>cp -r env-drift-guard/.chainguard /path/to/your/repo/</pre>
+<p>That is all. No network access, stdlib-only Python, passes when there is
+nothing to look at, and points at the exact file and line when there is.</p>
+<p><a href="https://github.com/sarjitos/env-drift-guard">Source on GitHub</a> ·
+Built for Checkmate: The Chainguard Checks Hackathon (WeMakeDevs), Track 02 —
+Keep Your Agent in Check.</p>
+</body></html>

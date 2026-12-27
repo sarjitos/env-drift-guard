@@ -1,0 +1,21 @@
+# Env Drift Guard — fails the PR when code reads an env var that is not
+# documented in .env.example (or .env.sample / .env.template), and when an
+# example env file contains a real-looking secret.
+# Copy the whole .chainguard/ folder into your repo to use it.
+# No network access is needed or requested.
+version: 1
+
+environment:
+  packages: [bash, busybox, git, python-3.13]
+
+checks:
+  env-drift-guard:
+    description: >-
+      Cross-references env vars read in code (process.env, os.environ,
+      os.Getenv, ENV[], ${VAR}, ...) against .env.example. Catches the
+      undocumented config a coding agent invents before it breaks a deploy.
+    shell: bash
+    timeout: 2m
+    script: |
+      set -o pipefail
+      python3 .chainguard/env_drift_guard.py .
